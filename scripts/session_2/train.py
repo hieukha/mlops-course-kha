@@ -26,7 +26,7 @@ def train():
     # Paths
     PROJECT_ROOT = Path(os.getcwd())
     DATA_PATH = PROJECT_ROOT / "data" / "housing.csv"
-    ARTIFACT_DIR = PROJECT_ROOT / "scripts" / "session_1"
+    ARTIFACT_DIR = PROJECT_ROOT / "scripts" / "session_2"
     ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
     MODEL_PATH = ARTIFACT_DIR / "housing_linear.joblib"
 
@@ -66,9 +66,9 @@ def train():
         remainder="drop",
     )
     max_iter = 5000
-    tol = 1e-3
+    tol = 1e-4
     learning_rate = "optimal"
-    random_state = 20
+    random_state = 42
 
     model = Pipeline(
         steps=[
@@ -87,7 +87,7 @@ def train():
     )
 
     logger.info("Training model...")
-    with mlflow.start_run(run_name="housing_linear_regression_5"):
+    with mlflow.start_run(run_name="housing_linear_regression_4"):
         mlflow.log_param(
             "max_iter",
             max_iter,
